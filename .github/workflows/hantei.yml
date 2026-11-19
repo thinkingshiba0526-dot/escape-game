@@ -1,0 +1,25 @@
+name: 扉の判定装置
+
+on:
+  workflow_dispatch:
+    inputs:
+      answer:
+        description: "見つけた合言葉を入力してください"
+        required: true
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 合言葉を照合する
+        env:
+          CORRECT_ANSWER: ${{ secrets.GAME_ANSWER }}
+          INPUT_ANSWER: ${{ github.event.inputs.answer }}
+        run: |
+          if [ "$INPUT_ANSWER" = "$CORRECT_ANSWER" ]; then
+            echo "## 🎉 扉が開いた！脱出成功！" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "## 🔒 扉は開かなかった…" >> $GITHUB_STEP_SUMMARY
+            echo "合言葉が違うようです。もう一度、暗号を確かめてみましょう。" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
