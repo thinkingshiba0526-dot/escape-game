@@ -1,4 +1,4 @@
-name: 相棒を育てる
+name: 卵を育てる
 
 on:
   workflow_dispatch: {}
