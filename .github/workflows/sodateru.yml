@@ -1,0 +1,31 @@
+name: 相棒を育てる
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 成長段階を1つ進める
+        run: |
+          LEVEL=$(cat pet/level.txt)
+          NEW_LEVEL=$((LEVEL + 1))
+          if [ "$NEW_LEVEL" -gt 4 ]; then
+            NEW_LEVEL=4
+          fi
+          echo "$NEW_LEVEL" > pet/level.txt
+          cp "pet/stage${NEW_LEVEL}.png" pet/current.png
+
+      - name: 変化を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pet/level.txt pet/current.png
+          git commit -m "🥚 今日の成長" || echo "変化なし"
+          git push
